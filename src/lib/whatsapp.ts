@@ -1,7 +1,8 @@
-declare const __WHATSAPP_AGENT_PHONE__: string;
-
-/** Inyectado en build: `vite.config.ts` (Vercel `process.env` + `.env` local + fallback). */
-export const AGENT_PHONE = __WHATSAPP_AGENT_PHONE__;
+/**
+ * WhatsApp del agente (solo dígitos, internacional). México: 52 + 10 dígitos.
+ * Cambia aquí si cambias de número; opcionalmente también `VITE_WHATSAPP_PHONE` en `.env.local` para override local si lo vuelves a cablear en vite.config.
+ */
+export const AGENT_PHONE = "526644902990";
 
 export const formatCurrency = (n: number) =>
   new Intl.NumberFormat("es-MX", {

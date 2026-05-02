@@ -3,9 +3,6 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 export default defineConfig({
-  define: {
-    __WHATSAPP_AGENT_PHONE__: JSON.stringify("526644902990"),
-  },
   plugins: [react()],
   test: {
     environment: "jsdom",
