@@ -1,8 +1,17 @@
 /**
- * WhatsApp del agente (solo dígitos, internacional). México: 52 + 10 dígitos.
- * Cambia aquí si cambias de número; opcionalmente también `VITE_WHATSAPP_PHONE` en `.env.local` para override local si lo vuelves a cablear en vite.config.
+ * Número por defecto (México: 52 + 10 dígitos). Puede sobreescribirse con `window.__AGENT_WHATSAPP__` en `index.html`.
  */
-export const AGENT_PHONE = "526644902990";
+const FALLBACK_AGENT_PHONE = "526644902990";
+
+function resolveAgentPhone(): string {
+  if (typeof window === "undefined") return FALLBACK_AGENT_PHONE;
+  const raw = (window as unknown as { __AGENT_WHATSAPP__?: string }).__AGENT_WHATSAPP__;
+  const digits = (raw ?? "").replace(/\D/g, "");
+  return digits.length >= 10 ? digits : FALLBACK_AGENT_PHONE;
+}
+
+/** Compatibilidad; el enlace usa siempre `resolveAgentPhone()` al momento de generarse. */
+export const AGENT_PHONE = FALLBACK_AGENT_PHONE;
 
 export const formatCurrency = (n: number) =>
   new Intl.NumberFormat("es-MX", {
@@ -12,7 +21,7 @@ export const formatCurrency = (n: number) =>
   }).format(n);
 
 export const buildWhatsAppLink = (text: string) =>
-  `https://wa.me/${AGENT_PHONE}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${resolveAgentPhone()}?text=${encodeURIComponent(text)}`;
 
 export const simulatorMessage = (params: {
   name: string;
