@@ -23,9 +23,9 @@ export function MetLifeInlineLogo({
   );
 }
 
-/** Misma altura visual para MetLife y Grupo de la O (logo transparente proporcional). */
+/** Misma altura de caja para equilibrio visual entre marcas (regla de proporción). */
 const heroPartnerLogo =
-  "h-[3.35rem] w-auto max-w-[min(44vw,11.5rem)] object-contain object-center md:h-[4.1rem] md:max-w-[min(36vw,14rem)]";
+  "h-[3.75rem] w-auto max-w-[min(46vw,10.75rem)] object-contain object-center md:h-[4.35rem] md:max-w-[min(40%,12.25rem)]";
 
 export function MetLifeWordmark({ className }: { className?: string }) {
   return (

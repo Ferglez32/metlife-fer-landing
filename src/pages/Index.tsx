@@ -9,9 +9,9 @@ import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen min-w-0 bg-background">
       <Header />
-      <main>
+      <main className="min-w-0">
         <Hero />
         <Simulator />
         <Products />

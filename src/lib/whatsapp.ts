@@ -1,5 +1,7 @@
-// Update this number to the agent's WhatsApp (international format, no +)
-export const AGENT_PHONE = "525555555555";
+declare const __WHATSAPP_AGENT_PHONE__: string;
+
+/** Inyectado en build: `vite.config.ts` (Vercel `process.env` + `.env` local + fallback). */
+export const AGENT_PHONE = __WHATSAPP_AGENT_PHONE__;
 
 export const formatCurrency = (n: number) =>
   new Intl.NumberFormat("es-MX", {
